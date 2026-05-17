@@ -1,185 +1,64 @@
-<html>
-    <head>
-    <title>Study Hall</title>
-    <link rel="icon" href="/Photos/Logo.jpg">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link href="nav.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/> 
-    <link rel="stylesheet" href="/css/movment.css">
-    <link rel="stylesheet" href="./css/nav.css">
-    <link rel="stylesheet" href="./css/form.css">
-    <link rel="stylesheet" href="./Audio/MydNyte - Noir Et Blanc Vie.mp3">
-    <link rel="stylesheet" href="Contact.html">
-    <link rel="stylesheet" href="About.html">
-    <link rel="stylesheet" href="index.html">
-    <link rel="stylesheet" href="/Photos/8bitcity.gif">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.min.css"/>
-    <link rel="stylesheet" href="/Music/music.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Fascinate&family=Press+Start+2P&family=Tiro+Kannada&display=swap">
-    <link rel="stylesheet" href="/Photos/Logo.jpg">
-    <link rel="stylesheet" href="/music/ukulele.mp3">
-    <link rel="stylesheet" href="/music/MydNyte.mp3">
-    <link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
-    <link rel="stylesheet" href="/css/social.css">
- <style>
-
-
-
-
-body {background-image: url("/Photos/3D2b.gif");
-  background-repeat: no-repeat;
-  background-size: cover;
-  font-family: 'Dancing Script', cursive;
-  font-family: 'Fascinate', cursive;
-  font-family: 'Press Start 2P', cursive;
-  font-family: 'Tiro Kannada', serif;
-  height: 200%;
-  flex-direction: column;
-  align-items: center;
-  margin: 0;
-}
-
-h3 {
-
-  margin-top: 20;
-}
-
- #start { font-family: 'Press Start 2P', cursive;
- }
-
- #pretty {font-family: 'Fascinate', cursive;}
-
-
- .hero-content2 {
-    position: relative; 
-    color: rgb(236, 209, 57);
-    margin: 0.6rem;
-    top: 150;
-}
-.hero-title2 {
-    font-size: 2rem;
-    font-weight: 600;
-    margin-bottom: 10;
-    margin-top: 20;
-   
-}
-.hero-subtitle2 {
-    font-size: 2rem;
-    font-weight: 200;
-    margin-top: 1rem;
-}
- 
-
-  .floating {
-	animation-name: floating;
-	animation-duration: 3s;
-	animation-iteration-count: infinite;
-	animation-timing-function: ease-in-out;
-	margin-left: 30px;
-	margin-top: 4px;
-}
-
-@keyframes floating {
-	0% { transform: translate(0, 0px); }
-	50% { transform: translate(0, 15px); }
-	100% { transform: translate(0, -0px); }
-}
-
-/* Form*/
-
-
-#coll {color: rgb(0, 0, 0);}
-
-
-
-
-</style>
-</head>
-<body>
-
-  <header class="header">
-    <a href="index.html" class="header__logo">Study Hall</a>
-    <i class='bx bx-menu header__toggle' id="header-toggle"></i>
-    <nav class="nav" id="nav-menu">
-      <div class="nav__content bd-grid">
-        <a href="index.html" class="nav__perfil">
-          <div class="nav__img">
-           <img src="/Photos/Logo.jpg"> 
-          </div>
-          <div>
-          
-          </div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Learn more about the creator behind Study Hall." />
+    <title>About | Study Hall</title>
+    <link rel="icon" href="Photos/Logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Tiro+Kannada&display=swap" />
+    <link rel="stylesheet" href="css/nav.css" />
+  </head>
+  <body style="background-image: url('Photos/3D2b.gif')">
+    <header class="header">
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index.html" class="brand" aria-label="Study Hall home">
+          <img src="Photos/Logo.jpg" alt="" />
+          <span>Study Hall</span>
         </a>
-        <div class="nav__menu">
-          <ul class="nav__list">
-            <li class="nav__item"><a href="index.html" class="nav__link active">Home</a></li>
-            <li class="nav__item dropdown">
-                <a class="nav__link dropdown__link">About <i class='bx bx-chevron-down dropdown__icon'></i></a>
-                <ul class="dropdown__menu">
-                  <li class="dropdown__item"><a href="About.html" >About me</a></li>
-                <li class="dropdown__item"><a  class="nav__link">Location</a></li>
-                <li class="dropdown__item"><a  class="nav__link">Cradits</a></li>
-              </ul>
-            </li>
-            
-            <li class="nav__item dropdown">
-              <a  class="nav__link dropdown__link">Mood <i class='bx bx-chevron-down dropdown__icon'></i></a>
-              <ul class="dropdown__menu">
-                <li class="dropdown__item"><a  class="nav__link">Morning</a></li>
-                <li class="dropdown__item"><a  class="nav__link">Noon</a></li>
-                <li class="dropdown__item"><a  class="nav__link">Night</a></li>
-              </ul>
-            </li>
-            <li class="nav__item"><a href="Contact.html" class="nav__link">Contact</a></li>
-          </ul>
-        </div>
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="About.html" class="nav__link active" aria-current="page">About</a></li>
+          <li><a href="Contact.html" class="nav__link">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="page">
+      <p class="kicker">Creator profile</p>
+      <h1 class="page-title">About Me</h1>
+      <p class="lead">
+        I am a construction business owner, part-time marketer, and soon-to-be web developer who enjoys technology, the internet, and building beautiful things.
+      </p>
+
+      <div class="content-stack">
+        <section class="card" aria-labelledby="intro-title">
+          <h2 id="intro-title">Introduction</h2>
+          <p>I love turning ideas into useful digital experiences. Study Hall is a small lo-fi project built to practice web development while creating a relaxing place to focus.</p>
+        </section>
+
+        <section class="grid" aria-label="More about me">
+          <article class="card">
+            <h2>Where I'm From</h2>
+            <p>I'm originally from Toronto, Ontario, and now live in Fresno, California.</p>
+          </article>
+          <article class="card">
+            <h2>Favorite Hobbies</h2>
+            <p>My favorite hobbies are hiking, gaming, and exploring creative technology.</p>
+          </article>
+          <article class="card">
+            <h2>Dream Job</h2>
+            <p>My dream is to keep owning and growing businesses while building helpful products for the web.</p>
+          </article>
+        </section>
       </div>
-    </nav>
-  </header>
+    </main>
 
-  <div>
-  <h1 style="font-size:70px " class="floating hero-content2 masthead-heading " id="start">About Me</h1>
-
-  </div>
-
-  <p class='masthead-intro'> </p>
-  <h1 class='masthead-heading'> </h1>
-  <section class="introduction-section" id="coll">
-    <h1 class="">Introduction</h1>
-    <p>I am a construction business owner, part time marketer, and soon to be web developer.</p>
-    <p>I love the internet, technology, and building beautiful things.</p>
-</section>
-<section class="location-section">
-    <h1>Where I'm From</h1>
-    <p>I'm originally from Toronto, Ontario. </p>
-</section>
-<section class="questions-section">
-    <h1>More About Me</h1>
-    <h2>What are your favorite hobbies?</h2>
-    <p>My favorite hobby is Hiking and Gaming.</p>
-    <h2>What's your dream job?</h2>
-    <p>My dream job would be owning my own business</p>
-    <h2>Where do you live?</h2>
-    <p>I live in Fresno, but It's cloes enough to everything.</p>
-    <h2>Why do you want to be a web developer?</h2>
-    <p>Because programming is awesome and programming for the internet is even more awesome.</p>
-</section>
-
-<div></div>
-<footer">
-  <div class="wrapper2" id="footer">
-    <ul class=" ">
-      <li class="facebook css-is-deranged"><a ><i class="fa fa-facebook fa-2x" aria-hidden="true"></i></a></li>
-      <li class="twitter css-is-deranged"><a ><i class="fa fa-twitter fa-2x" aria-hidden="true"></i></a></li>
-      <li class="instagram css-is-deranged"><a ><i class="fa fa-instagram fa-2x" aria-hidden="true"></i></a></li>
-      <li class="google css-is-deranged"><a ><i class="fa fa-google fa-2x" aria-hidden="true"></i></a></li>
-    </ul>
-    <h3>Copyright © 2022 </h3>
-  </footer>
-  </div>
-    </body>
-    </html>
-
-
+    <footer class="site-footer">
+      <p>Want to connect or collaborate?</p>
+      <a class="button" href="Contact.html">Contact me</a>
+    </footer>
+  </body>
+</html>
