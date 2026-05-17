@@ -1,166 +1,110 @@
-const musicContainer2 = document.getElementById('music-container2');
+const musicContainer = document.getElementById('music-container2');
 const playBtn = document.getElementById('play');
 const prevBtn = document.getElementById('prev');
 const nextBtn = document.getElementById('next');
-
 const audio = document.getElementById('audio');
-const progress2 = document.getElementById('progress2');
-const progressContainer2 = document.getElementById('progress-container2');
+const progress = document.getElementById('progress2');
+const progressContainer = document.getElementById('progress-container2');
 const title = document.getElementById('title');
 const cover = document.getElementById('cover');
-const currTime = document.querySelector('#currTime');
-const durTime = document.querySelector('#durTime');
+const currTime = document.getElementById('currTime');
+const durTime = document.getElementById('durTime');
 
-// Song titles
-const songs = ['MydNyte'];
+const songs = [
+  {
+    title: 'MydNyte',
+    file: 'music/MydNyte.mp3',
+    cover: 'images/Human.jpg',
+  },
+];
 
-// Keep track of song
-let songIndex = 1;
+let songIndex = 0;
 
-// Initially load song details into DOM
-loadSong(songs[songIndex]);
+function formatTime(time) {
+  if (!Number.isFinite(time)) {
+    return '0:00';
+  }
 
-// Update song details
-function loadSong(song) {
-  title.innerText = song;
-  audio.src = `music/${song}.mp3`;
-  cover.src = `images/${song}.jpg`;
+  const minutes = Math.floor(time / 60);
+  const seconds = Math.floor(time % 60).toString().padStart(2, '0');
+  return `${minutes}:${seconds}`;
 }
 
-// Play song
+function loadSong(index) {
+  const song = songs[index];
+
+  title.textContent = song.title;
+  audio.src = song.file;
+  cover.src = song.cover;
+  cover.alt = `Album artwork for ${song.title}`;
+}
+
 function playSong() {
-  musicContainer2.classList.add('play');
-  playBtn.querySelector('i.fas').classList.remove('fa-play');
-  playBtn.querySelector('i.fas').classList.add('fa-pause');
-
-  audio.play();
+  musicContainer.classList.add('play');
+  playBtn.textContent = '⏸';
+  playBtn.setAttribute('aria-label', 'Pause track');
+  audio.play().catch(() => {
+    musicContainer.classList.remove('play');
+    playBtn.textContent = '▶';
+    playBtn.setAttribute('aria-label', 'Play track');
+  });
 }
 
-// Pause song
 function pauseSong() {
-  musicContainer2.classList.remove('play');
-  playBtn.querySelector('i.fas').classList.add('fa-play');
-  playBtn.querySelector('i.fas').classList.remove('fa-pause');
-
+  musicContainer.classList.remove('play');
+  playBtn.textContent = '▶';
+  playBtn.setAttribute('aria-label', 'Play track');
   audio.pause();
 }
 
-// Previous song
-function prevSong() {
-  songIndex--;
-
-  if (songIndex < 0) {
-    songIndex = songs.length - 1;
-  }
-
-  loadSong(songs[songIndex]);
-
+function changeSong(direction) {
+  songIndex = (songIndex + direction + songs.length) % songs.length;
+  loadSong(songIndex);
   playSong();
 }
 
-
-// Update progress bar
-function updateProgress(e) {
-  const { duration, currentTime } = e.srcElement;
-  const progressPercent = (currentTime / duration) * 100;
-  progress2.style.width = `${progressPercent}%`;
+function updateProgress() {
+  const progressPercent = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+  progress.style.width = `${progressPercent}%`;
+  progressContainer.setAttribute('aria-valuenow', Math.round(progressPercent).toString());
+  currTime.textContent = formatTime(audio.currentTime);
+  durTime.textContent = formatTime(audio.duration);
 }
 
-// Set progress bar
-function setProgress(e) {
-  const width = this.clientWidth;
-  const clickX = e.offsetX;
-  const duration = audio.duration;
-
-  audio.currentTime = (clickX / width) * duration;
-}
-
-//get duration & currentTime for Time of song
-function DurTime (e) {
-	const {duration,currentTime} = e.srcElement;
-	var sec;
-	var sec_d;
-
-	// define minutes currentTime
-	let min = (currentTime==null)? 0:
-	 Math.floor(currentTime/60);
-	 min = min <10 ? '0'+min:min;
-
-	// define seconds currentTime
-	function get_sec (x) {
-		if(Math.floor(x) >= 60){
-			
-			for (var i = 1; i<=60; i++){
-				if(Math.floor(x)>=(60*i) && Math.floor(x)<(60*(i+1))) {
-					sec = Math.floor(x) - (60*i);
-					sec = sec <10 ? '0'+sec:sec;
-				}
-			}
-		}else{
-		 	sec = Math.floor(x);
-		 	sec = sec <10 ? '0'+sec:sec;
-		 }
-	} 
-
-	get_sec (currentTime,sec);
-
-	// change currentTime DOM
-	currTime.innerHTML = min +':'+ sec;
-
-	// define minutes duration
-	let min_d = (isNaN(duration) === true)? '0':
-		Math.floor(duration/60);
-	 min_d = min_d <10 ? '0'+min_d:min_d;
-
-
-	 function get_sec_d (x) {
-		if(Math.floor(x) >= 60){
-			
-			for (var i = 1; i<=60; i++){
-				if(Math.floor(x)>=(60*i) && Math.floor(x)<(60*(i+1))) {
-					sec_d = Math.floor(x) - (60*i);
-					sec_d = sec_d <10 ? '0'+sec_d:sec_d;
-				}
-			}
-		}else{
-		 	sec_d = (isNaN(duration) === true)? '0':
-		 	Math.floor(x);
-		 	sec_d = sec_d <10 ? '0'+sec_d:sec_d;
-		 }
-	} 
-
-	// define seconds duration
-	
-	get_sec_d (duration);
-
-	// change duration DOM
-	durTime.innerHTML = min_d +':'+ sec_d;
-		
-};
-
-// Event listeners
-playBtn.addEventListener('click', () => {
-  const isPlaying = musicContainer2.classList.contains('play');
-
-  if (isPlaying) {
-    pauseSong();
-  } else {
-    playSong();
+function setProgress(event) {
+  if (!audio.duration) {
+    return;
   }
-});
 
-// Change song
-prevBtn.addEventListener('click', prevSong);
-nextBtn.addEventListener('click', nextSong);
+  const rect = progressContainer.getBoundingClientRect();
+  const clickX = event.clientX - rect.left;
+  audio.currentTime = (clickX / rect.width) * audio.duration;
+}
 
-// Time/song update
-audio.addEventListener('timeupdate', updateProgress);
+if (musicContainer && playBtn && prevBtn && nextBtn && audio) {
+  loadSong(songIndex);
 
-// Click on progress bar
-progressContainer2.addEventListener('click', setProgress);
+  playBtn.addEventListener('click', () => {
+    if (musicContainer.classList.contains('play')) {
+      pauseSong();
+    } else {
+      playSong();
+    }
+  });
 
-// Song ends
-audio.addEventListener('ended', nextSong);
+  prevBtn.addEventListener('click', () => changeSong(-1));
+  nextBtn.addEventListener('click', () => changeSong(1));
+  audio.addEventListener('timeupdate', updateProgress);
+  audio.addEventListener('loadedmetadata', updateProgress);
+  audio.addEventListener('ended', () => changeSong(1));
+  progressContainer.addEventListener('click', setProgress);
+  progressContainer.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      audio.currentTime = Math.max(0, audio.currentTime - 5);
+    }
 
-// Time of song
-audio.addEventListener('timeupdate',DurTime);
+    if (event.key === 'ArrowRight') {
+      audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 5);
+    }
+  });
+}
